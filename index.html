@@ -1,0 +1,1278 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azayla Hotel - Asilah, Morocco</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito+Sans:wght@300;400;500;600&display=swap');
+
+        :root {
+            --deep-blue: #1b3a4b;
+            --sand: #f4ede0;
+            --terracotta: #c1714f;
+            --gold: #d4a849;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito Sans', sans-serif;
+            color: var(--deep-blue);
+            background-color: var(--sand);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .navbar.transparent {
+            background: transparent;
+        }
+
+        .navbar.solid {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .navbar.solid .logo {
+            color: var(--deep-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .navbar.solid .nav-links a {
+            color: var(--deep-blue);
+        }
+
+        .nav-links a:hover {
+            color: var(--terracotta);
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://private-us-east-1.manuscdn.com/sessionFile/pXYAYOSWFOkYdpBd1WIFD2/sandbox/d3jAbdgwbYKLGMt2AjsdHF_1779024978917_na1fn_L2hvbWUvdWJ1bnR1L2hvdGVsX2F6YXlsYV9maW5hbF92Mg.png?x-oss-process=image/resize,w_4096,h_4096/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvcFhZQVlPU1dGT2tZZHBCZDFXSUZEMi9zYW5kYm94L2QzakFiZGd3YllLTEdNdDJBanNkSEZfMTc3OTAyNDk3ODkxN19uYTFmbl9MMmh2YldVdmRXSjFiblIxTDJodmRHVnNYMkY2WVhsc1lWOW1hVzVoYkY5Mk1nLnBuZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzQwOTYsaF80MDk2L2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=aZO5ro8GWMfFuaKsTWEiX1L~HX-7fZ5cDpIDkhmiy5p1QFsQcGRD9pFUQbvwyN9V-ZR0bmwVb8XPJGmY-0NJ8UMT4nRmtKDvtAoVIjcWuj~8K38eH9RuuXFdtjI1RRCuafhVlpvo2lBKKRTNFJ3i4hTsjSBBiDDh6SF5V8-CqbuMmKMS8OnDWReSpLurQN5MlVpVOywhYxvgllKv0ru63kEvxQfS3TyNwC56HPUtvwuKA~BJRYU~y60jheaINF3R6KEfZLvw4AzzeKBV-Dbi2A5KQo8H-8fC~zRpqnt03JdwlZrdVTnZZ3q2uMh~~eXgWLIYY~9OOz8M-~m12yaFVA__') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background-attachment: fixed;
+        }
+
+        .hero-content {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            color: var(--sand);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--terracotta);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--deep-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--terracotta);
+            margin: 1rem auto;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--deep-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .highlight {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .highlight-icon {
+            font-size: 2.5rem;
+            color: var(--terracotta);
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight h3 {
+            color: var(--deep-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== ROOMS — Modern Card Design ===== */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .room-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(27, 58, 75, 0.1);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            position: relative;
+        }
+
+        .room-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(27, 58, 75, 0.2);
+        }
+
+        .room-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+        }
+
+        .room-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            display: block;
+        }
+
+        .room-card:hover .room-image {
+            transform: scale(1.08);
+        }
+
+        .room-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(27, 58, 75, 0.75) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .room-type-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(193, 113, 79, 0.92);
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.75rem;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .room-guests-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--deep-blue);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.28rem 0.7rem;
+            border-radius: 20px;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        .room-content {
+            padding: 1.6rem 1.6rem 1.5rem;
+        }
+
+        .room-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--deep-blue);
+            margin-bottom: 1.1rem;
+            line-height: 1.25;
+        }
+
+        .room-specs {
+            display: flex;
+            align-items: center;
+            gap: 1.4rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #f0e4d6;
+        }
+
+        .room-spec {
+            display: flex;
+            align-items: center;
+            gap: 0.38rem;
+            font-size: 0.82rem;
+            color: #5c7a8e;
+            font-weight: 500;
+        }
+
+        .room-spec-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            color: var(--terracotta);
+        }
+
+        .room-amenities {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.38rem 0.5rem;
+        }
+
+        .room-amenities li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: #6b8a9d;
+            line-height: 1.4;
+        }
+
+        .amenity-icon {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            color: var(--gold);
+        }
+
+        .room-card-footer {
+            padding: 0 1.6rem 1.6rem;
+        }
+
+        .room-divider {
+            height: 1px;
+            background: #f0e4d6;
+            margin-bottom: 1rem;
+        }
+
+        .room-book-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            width: 100%;
+            padding: 0.85rem 1.5rem;
+            background: var(--terracotta);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.25s, box-shadow 0.3s;
+        }
+
+        .room-book-btn:hover {
+            background: #a85f3f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(193, 113, 79, 0.35);
+        }
+
+        .btn-arrow {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.25s;
+        }
+
+        .room-book-btn:hover .btn-arrow {
+            transform: translateX(4px);
+        }
+
+        @media (max-width: 768px) {
+            .rooms-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1.4rem;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        .gallery {
+            columns: 4;
+            column-gap: 1rem;
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        /* ===== AMENITIES — Category Card Layout ===== */
+        .amenities-cats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .amenity-cat {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 22px rgba(27, 58, 75, 0.09);
+            transition: transform 0.38s ease, box-shadow 0.38s ease;
+        }
+
+        .amenity-cat:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 50px rgba(27, 58, 75, 0.17);
+        }
+
+        .amenity-cat-header {
+            text-align: center;
+            padding: 1.5rem 1.4rem 1.45rem;
+            position: relative;
+        }
+
+        .cat-emoji {
+            font-size: 2.6rem;
+            display: block;
+            margin-bottom: 0.55rem;
+            line-height: 1;
+        }
+
+        .cat-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.28rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .cat-line {
+            width: 42px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.65);
+            border-radius: 2px;
+            margin: 0.7rem auto 0;
+        }
+
+        .amenity-list {
+            list-style: none;
+            padding: 0.8rem 1.5rem 1.7rem;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .amenity-row {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.52rem 0;
+            font-size: 0.87rem;
+            color: #3d5d6e;
+            border-bottom: 1px solid #f0e8de;
+        }
+
+        .amenity-row:last-child {
+            border-bottom: none;
+        }
+
+        .amenity-row .chk {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            color: var(--terracotta);
+        }
+
+        @media (max-width: 768px) {
+            .amenities-cats {
+                grid-template-columns: 1fr 1fr;
+            }
+            .amenity-cat-header { padding: 1.2rem 1rem 1.1rem; }
+        }
+
+        @media (max-width: 520px) {
+            .amenities-cats { grid-template-columns: 1fr; }
+        }
+
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .address {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--deep-blue);
+            margin-bottom: 1rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--deep-blue);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Nunito Sans', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--terracotta);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #ddd;
+        }
+
+        .footer {
+            background: var(--deep-blue);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            fill: var(--white);
+            transition: fill 0.3s;
+        }
+
+        .social-icon:hover {
+            fill: var(--terracotta);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sticky-book {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--terracotta);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                columns: 3;
+            }
+
+            .sticky-book {
+                display: block;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .gallery {
+                columns: 2;
+            }
+
+            .section {
+                padding: 3rem 1rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar transparent" id="navbar">
+        <a href="#hero" class="logo">Azayla Hotel</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#rooms">Rooms</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#location">Location</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>Azayla Hotel</h1>
+            <p class="tagline">Where the Atlantic meets Moroccan Soul</p>
+            <a href="https://www.booking.com/searchresults.html?ss=Azayla+Hotel+Asilah" target="_blank" class="btn">Book Now</a>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="section-title">
+            <h2>About Azayla Hotel</h2>
+        </div>
+        <div class="about-content">
+            <div>
+                <p class="about-text">Nestled in the heart of Asilah's whitewashed medina, Azayla Hotel offers an intimate boutique experience where traditional Moroccan hospitality meets Atlantic coastal charm. Our carefully restored riad features airy courtyards, handcrafted Moroccan details, and the gentle ocean breeze that defines this charming coastal town.</p>
+                <p class="about-text">Each corner tells a story of Asilah's artistic heritage, from the blue doors that frame our hallways to the rooftop terrace where sunrise paints the Atlantic gold.</p>
+            </div>
+            <div class="highlights">
+                <div class="highlight">
+                    <div class="highlight-icon">🌊</div>
+                    <h3>Sea Views</h3>
+                    <p>Panoramic Atlantic ocean vistas</p>
+                </div>
+                <div class="highlight">
+                    <div class="highlight-icon">🏛️</div>
+                    <h3>Medina Location</h3>
+                    <p>Heart of historic Asilah</p>
+                </div>
+                <div class="highlight">
+                    <div class="highlight-icon">🌅</div>
+                    <h3>Rooftop Terrace</h3>
+                    <p>Sunrise to sunset relaxation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="rooms">
+        <div class="section-title">
+            <h2>Our Rooms</h2>
+        </div>
+        <div class="rooms-grid">
+
+            <!-- Card 1 -->
+            <div class="room-card fade-in">
+                <div class="room-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800" alt="Chambre double avec saison de bain privative" class="room-image">
+                    <div class="room-img-overlay"></div>
+                    <span class="room-type-badge">Private Bath</span>
+                    <span class="room-guests-badge">👤 2 guests</span>
+                </div>
+                <div class="room-content">
+                    <h3 class="room-name">Chambre Double avec Salle de Bains Privative</h3>
+                    <div class="room-specs">
+                        <span class="room-spec">
+                            <svg class="room-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 20v-8a2 2 0 012-2h16a2 2 0 012 2v8M4 10V6a2 2 0 012-2h4l2 2h6a2 2 0 012 2v2"/><line x1="12" y1="6" x2="12" y2="8"/><line x1="10" y1="10" x2="14" y2="10"/></svg>
+                            1 grand lit double
+                        </span>
+                        <span class="room-spec">
+                            <svg class="room-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                            2 guests
+                        </span>
+                    </div>
+                    <ul class="room-amenities">
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Salle de bain privative
+                        </li>
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Wi-Fi gratuit
+                        </li>
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Climatisation
+                        </li>
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            TV écran plat
+                        </li>
+                    </ul>
+                </div>
+                <div class="room-card-footer">
+                    <div class="room-divider"></div>
+                    <a href="https://www.booking.com/hotel/ma/azayla-asilah.fr.html?aid=311089&label=azayla-asilah-RkQ3rSgSow2jHGSvuGnC7wSM754647481155%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-2374300173829%3Alp1029450%3Ali%3Adem%3Aadm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YfNeh-lbHkPZZDrBVOcopBI&sid=5cbca22e50ef25e963102e6c068c814d&dest_id=-24680&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1779018055&srpvid=b7055222789e0331&type=total&ucfs=1" target="_blank" rel="noopener noreferrer" class="room-book-btn">
+                        Book Now
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="room-card fade-in">
+                <div class="room-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800" alt="Chambre Double ou Lits Jumeaux – Vue sur Jardin" class="room-image">
+                    <div class="room-img-overlay"></div>
+                    <span class="room-type-badge">Garden View</span>
+                    <span class="room-guests-badge">👤 3 guests</span>
+                </div>
+                <div class="room-content">
+                    <h3 class="room-name">Chambre Double ou Lits Jumeaux</h3>
+                    <h3 class="room-name" style="font-size:1.05rem; font-weight:500; color:#8a9eaf; margin-top:-0.55rem; margin-bottom:1.1rem;">Vue sur Jardin</h3>
+                    <div class="room-specs">
+                        <span class="room-spec">
+                            <svg class="room-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 20v-8a2 2 0 012-2h16a2 2 0 012 2v8M4 10V6a2 2 0 012-2h4l2 2h6a2 2 0 012 2v2"/><line x1="12" y1="6" x2="12" y2="8"/><line x1="10" y1="10" x2="14" y2="10"/></svg>
+                            1 lit simple + 1 grand lit double
+                        </span>
+                        <span class="room-spec">
+                            <svg class="room-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                            3 guests
+                        </span>
+                    </div>
+                    <ul class="room-amenities">
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Vue sur le jardin
+                        </li>
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Wi-Fi gratuit
+                        </li>
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Climatisation
+                        </li>
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Balcon privé
+                        </li>
+                    </ul>
+                </div>
+                <div class="room-card-footer">
+                    <div class="room-divider"></div>
+                    <a href="https://www.booking.com/hotel/ma/azayla-asilah.fr.html?aid=311089&label=azayla-asilah-RkQ3rSgSow2jHGSvuGnC7wSM754647481155%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-2374300173829%3Alp1029450%3Ali%3Adem%3Aadm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YfNeh-lbHkPZZDrBVOcopBI&sid=5cbca22e50ef25e963102e6c068c814d&dest_id=-24680&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1779018055&srpvid=b7055222789e0331&type=total&ucfs=1" target="_blank" rel="noopener noreferrer" class="room-book-btn">
+                        Book Now
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="room-card fade-in">
+                <div class="room-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800" alt="Chambre Double Deluxe avec Lit d'Appoint" class="room-image">
+                    <div class="room-img-overlay"></div>
+                    <span class="room-type-badge">Deluxe</span>
+                    <span class="room-guests-badge">👤 2 guests</span>
+                </div>
+                <div class="room-content">
+                    <h3 class="room-name">Chambre Double Deluxe avec Lit d'Appoint</h3>
+                    <div class="room-specs">
+                        <span class="room-spec">
+                            <svg class="room-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 20v-8a2 2 0 012-2h16a2 2 0 012 2v8M4 10V6a2 2 0 012-2h4l2 2h6a2 2 0 012 2v2"/><line x1="12" y1="6" x2="12" y2="8"/><line x1="10" y1="10" x2="14" y2="10"/></svg>
+                            1 canapé-lit + 1 grand lit double
+                        </span>
+                        <span class="room-spec">
+                            <svg class="room-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                            2 guests
+                        </span>
+                    </div>
+                    <ul class="room-amenities">
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Canapé-lit &amp; lit double
+                        </li>
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Wi-Fi gratuit
+                        </li>
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Vue piscine
+                        </li>
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Service d'étage
+                        </li>
+                    </ul>
+                </div>
+                <div class="room-card-footer">
+                    <div class="room-divider"></div>
+                    <a href="https://www.booking.com/hotel/ma/azayla-asilah.fr.html?aid=311089&label=azayla-asilah-RkQ3rSgSow2jHGSvuGnC7wSM754647481155%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-2374300173829%3Alp1029450%3Ali%3Adem%3Aadm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YfNeh-lbHkPZZDrBVOcopBI&sid=5cbca22e50ef25e963102e6c068c814d&dest_id=-24680&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1779018055&srpvid=b7055222789e0331&type=total&ucfs=1" target="_blank" rel="noopener noreferrer" class="room-book-btn">
+                        Book Now
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="room-card fade-in">
+                <div class="room-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1560347876-aeef00ee58a1?w=800" alt="Chambre Quadruple – Vue sur Jardin" class="room-image">
+                    <div class="room-img-overlay"></div>
+                    <span class="room-type-badge">Garden View</span>
+                    <span class="room-guests-badge">👤 4 guests</span>
+                </div>
+                <div class="room-content">
+                    <h3 class="room-name">Chambre Quadruple</h3>
+                    <h3 class="room-name" style="font-size:1.05rem; font-weight:500; color:#8a9eaf; margin-top:-0.55rem; margin-bottom:1.1rem;">Vue sur Jardin</h3>
+                    <div class="room-specs">
+                        <span class="room-spec">
+                            <svg class="room-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 20v-8a2 2 0 012-2h16a2 2 0 012 2v8M4 10V6a2 2 0 012-2h4l2 2h6a2 2 0 012 2v2"/><line x1="12" y1="6" x2="12" y2="8"/><line x1="10" y1="10" x2="14" y2="10"/></svg>
+                            4 lits simples
+                        </span>
+                        <span class="room-spec">
+                            <svg class="room-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                            4 guests
+                        </span>
+                    </div>
+                    <ul class="room-amenities">
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            4 lits simples
+                        </li>
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Vue sur le jardin
+                        </li>
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Salle de bain privée
+                        </li>
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Salle à manger séparée
+                        </li>
+                    </ul>
+                </div>
+                <div class="room-card-footer">
+                    <div class="room-divider"></div>
+                    <a href="https://www.booking.com/hotel/ma/azayla-asilah.fr.html?aid=311089&label=azayla-asilah-RkQ3rSgSow2jHGSvuGnC7wSM754647481155%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-2374300173829%3Alp1029450%3Ali%3Adem%3Aadm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YfNeh-lbHkPZZDrBVOcopBI&sid=5cbca22e50ef25e963102e6c068c814d&dest_id=-24680&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1779018055&srpvid=b7055222789e0331&type=total&ucfs=1" target="_blank" rel="noopener noreferrer" class="room-book-btn">
+                        Book Now
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="room-card fade-in">
+                <div class="room-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800" alt="Suite avec Terrasse" class="room-image">
+                    <div class="room-img-overlay"></div>
+                    <span class="room-type-badge">Suite</span>
+                    <span class="room-guests-badge">👤 2 guests</span>
+                </div>
+                <div class="room-content">
+                    <h3 class="room-name">Suite avec Terrasse</h3>
+                    <div class="room-specs">
+                        <span class="room-spec">
+                            <svg class="room-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 20v-8a2 2 0 012-2h16a2 2 0 012 2v8M4 10V6a2 2 0 012-2h4l2 2h6a2 2 0 012 2v2"/><line x1="12" y1="6" x2="12" y2="8"/><line x1="10" y1="10" x2="14" y2="10"/></svg>
+                            Chambre: 1 canapé-lit + 1 grand lit double
+                        </span>
+                        <span class="room-spec">
+                            <svg class="room-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            Salon: 1 canapé-lit
+                        </span>
+                    </div>
+                    <ul class="room-amenities">
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Terrasse privée
+                        </li>
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Chambre &amp; salon séparés
+                        </li>
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Canapé-lit convertible
+                        </li>
+                        <li>
+                            <svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Vue panoramique
+                        </li>
+                    </ul>
+                </div>
+                <div class="room-card-footer">
+                    <div class="room-divider"></div>
+                    <a href="https://www.booking.com/hotel/ma/azayla-asilah.fr.html?aid=311089&label=azayla-asilah-RkQ3rSgSow2jHGSvuGnC7wSM754647481155%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-2374300173829%3Alp1029450%3Ali%3Adem%3Aadm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YfNeh-lbHkPZZDrBVOcopBI&sid=5cbca22e50ef25e963102e6c068c814d&dest_id=-24680&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1779018055&srpvid=b7055222789e0331&type=total&ucfs=1" target="_blank" rel="noopener noreferrer" class="room-book-btn">
+                        Book Now
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section" id="gallery">
+        <div class="section-title">
+            <h2>Gallery</h2>
+        </div>
+        <div class="gallery">
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/face.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/682320658.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/682062306.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/682062355.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/682062364.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/682066476.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/682066621.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/682066662.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/682066734.jpg" alt="Photo" class="gallery-image"></div>
+            
+           
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/683675111.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/683675666.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/683675771.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/683680189.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/683680558.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/683680583.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/683683446.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/683683947.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/683683974.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/683683976.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/683684005.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/683684153.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/694540470.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/694540542.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/694540597.jpg" alt="Photo" class="gallery-image"></div>
+            <div class="gallery-item fade-in"><img src="azayla hotel pics/694540661.jpg" alt="Photo" class="gallery-image"></div>
+        </div>
+    </section>                                                            
+
+    <section class="section" id="amenities">
+        <div class="section-title">
+            <h2>Amenities</h2>
+        </div>
+        <div class="amenities-cats">
+
+            <!-- Category 1: In Every Room -->
+            <div class="amenity-cat fade-in">
+                <div class="amenity-cat-header" style="background:linear-gradient(135deg,#1b3a4b,#2a5468);">
+                    <span class="cat-emoji">🛏️</span>
+                    <p class="cat-title">In Every Room</p>
+                    <div class="cat-line"></div>
+                </div>
+                <ul class="amenity-list">
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Free WiFi
+                    </li>
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Air conditioning
+                    </li>
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Flat-screen TV with satellite
+                    </li>
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Private bathroom &amp; free toiletries
+                    </li>
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Wardrobe
+                    </li>
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Work desk
+                    </li>
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Seating area
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Category 2: Hotel Services -->
+            <div class="amenity-cat fade-in">
+                <div class="amenity-cat-header" style="background:linear-gradient(135deg,#c1714f,#d4895c);">
+                    <span class="cat-emoji">🏨</span>
+                    <p class="cat-title">Hotel Services</p>
+                    <div class="cat-line"></div>
+                </div>
+                <ul class="amenity-list">
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        24-hour front desk
+                    </li>
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Room service
+                    </li>
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Concierge service
+                    </li>
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Luggage storage
+                    </li>
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Safe / safety deposit box
+                    </li>
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Excursion &amp; tour desk
+                    </li>
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Currency exchange
+                    </li>
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Laundry service
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Category 3: Facilities -->
+            <div class="amenity-cat fade-in">
+                <div class="amenity-cat-header" style="background:linear-gradient(135deg,#28a785,#3cc4a0);">
+                    <span class="cat-emoji">🌟</span>
+                    <p class="cat-title">Facilities</p>
+                    <div class="cat-line"></div>
+                </div>
+                <ul class="amenity-list">
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Rooftop terrace with city views
+                    </li>
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Garden
+                    </li>
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Terrace
+                    </li>
+                    <li class="amenity-row">
+                        <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Balcony with city or sea views
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section" id="location">
+        <div class="section-title">
+            <h2>Location</h2>
+        </div>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps?q=20+Av.+Ibn+Rochd,+Asilah+90050,+Morocco&output=embed" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <p class="address">📍 20 Av. Ibn Rochd, Asilah 90050, Morocco</p>
+        <div style="text-align: center;">
+            <a href="https://maps.google.com/?q=20+Av.+Ibn+Rochd,+Asilah+90050,+Morocco" target="_blank" class="btn">Get Directions</a>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="section-title">
+            <h2>Contact & Booking</h2>
+        </div>
+        <form class="contact-form fade-in">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="checkin">Check-in Date</label>
+                <input type="date" id="checkin" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="checkout">Check-out Date</label>
+                <input type="date" id="checkout" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="guests">Number of Guests</label>
+                <input type="number" id="guests" class="form-control" min="1" max="10" value="1" required>
+            </div>
+            <div class="form-group">
+                <label for="requests">Special Requests</label>
+                <textarea id="requests" class="form-control"></textarea>
+            </div>
+            <button type="submit" class="btn">Send Inquiry</button>
+        </form>
+        <div class="contact-info">
+            <p>📞 +212 539 416 717</p>
+            <p>✉️ azayla.hotel@gmail.com</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>Azayla Hotel</h3>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#rooms">Rooms</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#location">Location</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="social-icons">
+                <a href="#" aria-label="Instagram">
+                    <svg class="social-icon" viewBox="0 0 24 24">
+                        <path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.3 2.4.5.6.2 1 .5 1.5 1 .5.5.8.9 1 1.5.2.5.4 1.2.5 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.9-.5 2.4-.2.6-.5 1-1 1.5-.5.5-.9.8-1.5 1-.5.2-1.2.4-2.4.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.3-2.4-.5-.6-.2-1-.5-1.5-1-.5-.5-.8-.9-1-1.5-.2-.5-.4-1.2-.5-2.4C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.9.5-2.4.2-.6.5-1 1-1.5.5-.5.9-.8 1.5-1 .5-.2 1.2-.4 2.4-.5C8.4 2.2 8.8 2.2 12 2.2zm0-2.2C8.7 0 8.3 0 7 .1 5.6.2 4.6.5 3.7.8c-.9.3-1.7.8-2.5 1.6-.8.8-1.3 1.6-1.6 2.5C-.5 8.6-.8 9.6-.9 11-.1 15.7-.1 16.4.1 18c.2 1.4.5 2.4.8 3.3.3.9.8 1.7 1.6 2.5.8.8 1.6 1.3 2.5 1.6.9.3 1.9.6 3.3.8 1.6.1 2.3.1 6 .1s4.4 0 6-.1c1.4-.2 2.4-.5 3.3-.8.9-.3 1.7-.8 2.5-1.6.8-.8 1.3-1.6 1.6-2.5.3-.9.6-1.9.8-3.3.1-1.6.1-2.3.1-6s0-4.4-.1-6c-.2-1.4-.5-2.4-.8-3.3-.3-.9-.8-1.7-1.6-2.5-.8-.8-1.6-1.3-2.5-1.6-.9-.3-1.9-.6-3.3-.8C16.6 0 16-.1 12-1z"/>
+                        <path d="M12 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.6a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/>
+                    </svg>
+                </a>
+                <a href="#" aria-label="Facebook">
+                    <svg class="social-icon" viewBox="0 0 24 24">
+                        <path d="M22.675 0H1.325C.593 0 0 .593 0 1.326v21.348C0 23.407.593 24 1.325 24h11.495v-9.294H9.691V11.01h3.124V8.413c0-3.1 1.893-4.788 4.658-4.788 1.325 0 2.466.099 2.797.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.696h-3.12V24h6.116c.733 0 1.325-.593 1.325-1.326V1.326C24 .593 23.407 0 22.675 0z"/>
+                    </svg>
+                </a>
+            </div>
+            <p>&copy; 2025 Azayla Hotel</p>
+        </div>
+    </footer>
+
+    <a href="https://www.booking.com/searchresults.html?ss=Azayla+Hotel+Asilah" target="_blank" class="sticky-book">Book Now</a>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const stickyBook = document.querySelector('.sticky-book');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.remove('transparent');
+                navbar.classList.add('solid');
+            } else {
+                navbar.classList.remove('solid');
+                navbar.classList.add('transparent');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
+
